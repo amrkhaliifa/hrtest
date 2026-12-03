@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import { t, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+---
+<Layout lang={lang} title={c.meta.title} description={c.meta.description}>
+  <Nav lang={lang} />
+  <main>
+    <Hero lang={lang} />
+  </main>
+</Layout>

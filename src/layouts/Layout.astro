@@ -1,4 +1,11 @@
 ---
+import '@fontsource/tajawal/400.css';
+import '@fontsource/tajawal/500.css';
+import '@fontsource/tajawal/700.css';
+import '@fontsource-variable/inter';
+import '../style/tokens.css';
+import '../style/global.css';
+
 interface Props { lang: 'ar' | 'en'; title: string; description: string }
 const { lang, title, description } = Astro.props;
 ---
@@ -7,6 +14,7 @@ const { lang, title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
   </head>
