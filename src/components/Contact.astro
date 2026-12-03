@@ -1,10 +1,94 @@
 ---
 import { t, type Lang } from '../i18n';
+import { packages } from '../i18n/packages';
+
 interface Props { lang: Lang }
-const c = t(Astro.props.lang).contact;
+const { lang } = Astro.props;
+const c = t(lang).contact;
+const f = c.form;
+const names = t(lang).packages.items;
 ---
 <section id="contact" class="section">
   <div class="container">
     <div class="section__head"><h2>{c.title}</h2><p>{c.subtitle}</p></div>
+
+    <form id="lead-form" class="card form" novalidate data-sending={f.sending} data-network={f.errors.network}>
+      <div class="field">
+        <label for="f-name">{f.name}</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" />
+        <p class="field__error" data-error-for="name" hidden>{f.errors.name}</p>
+      </div>
+
+      <div class="field">
+        <label for="f-phone">{f.phone}</label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+          dir="ltr" placeholder="05XXXXXXXX" maxlength="20" />
+        <p class="field__error" data-error-for="phone" hidden>{f.errors.phone}</p>
+      </div>
+
+      <div class="field">
+        <label for="f-business">{f.business}</label>
+        <input id="f-business" name="business_name" type="text" autocomplete="organization" maxlength="120" />
+      </div>
+
+      <div class="field">
+        <label for="f-package">{f.package}</label>
+        <select id="f-package" name="package">
+          <option value="">{f.packagePlaceholder}</option>
+          {packages.map((p) => <option value={p.id}>{names[p.id].name}</option>)}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-message">{f.message}</label>
+        <textarea id="f-message" name="message" rows="3" maxlength="500"></textarea>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label>Leave empty<input name="hp_field" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <div class="field">
+        <label class="consent">
+          <input type="checkbox" name="consent" />
+          <span>{f.consent}</span>
+        </label>
+        <p class="field__error" data-error-for="consent" hidden>{f.errors.consent}</p>
+      </div>
+
+      <button type="submit" class="btn btn-primary">{f.submit}</button>
+      <p class="status" data-status role="status" aria-live="polite"></p>
+    </form>
+
+    <div id="lead-success" class="card success" hidden tabindex="-1" role="status">
+      <p>{f.success}</p>
+    </div>
   </div>
 </section>
+
+<style>
+  .form { display: grid; gap: 1rem; max-width: 36rem; }
+  .field { display: grid; gap: 0.35rem; }
+  label { font-weight: 700; }
+  input, select, textarea {
+    font: inherit; padding: 0.75rem 0.9rem; color: inherit; background: #fff;
+    border: 1px solid var(--color-border); border-radius: 8px;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--color-primary); outline-offset: 2px;
+  }
+  [aria-invalid='true'] { border-color: #b42318; }
+  .field__error { margin: 0; color: #b42318; font-size: 0.9rem; }
+  .consent { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; }
+  .consent input { margin-top: 0.35rem; }
+  .status { margin: 0; min-height: 1.5rem; color: var(--color-muted); }
+  .hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .success { max-width: 36rem; }
+  .success p { margin: 0; font-weight: 700; }
+  .btn { cursor: pointer; font: inherit; font-weight: 700; justify-content: center; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+</style>
+
+<script>
+  import '../scripts/lead-form';
+</script>

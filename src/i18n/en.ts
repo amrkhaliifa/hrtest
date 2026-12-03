@@ -41,6 +41,26 @@ export const en: typeof ar = {
     body: 'Placeholder text about the team, experience and values. Replace with the approved client copy.',
     points: ['Specialist team', 'Full transparency', 'Always in touch'],
   },
-  contact: { title: 'Get your quote', subtitle: 'The form appears here in the next step.' },
-  switchTo: { label: 'العربية', locale: 'ar' },
+  contact: {
+    title: 'Get your quote',
+    subtitle: 'Leave your details and we will get back to you shortly.',
+    form: {
+      name: 'Name',
+      phone: 'Mobile number',
+      business: 'Business name (optional)',
+      package: 'Package',
+      packagePlaceholder: 'Choose a package',
+      message: 'Notes (optional)',
+      consent: 'I agree to be contacted about my request and to the privacy policy.',
+      submit: 'Send request',
+      sending: 'Sending…',
+      success: 'We received your request. We will contact you shortly.',
+      errors: {
+        name: 'Enter your name (at least 2 characters).',
+        phone: 'Enter a valid Saudi mobile number.',
+        consent: 'Consent is required to continue.',
+        network: 'Could not send. Please try again.',
+      },
+    },
+  },  switchTo: { label: 'العربية', locale: 'ar' },
 };
