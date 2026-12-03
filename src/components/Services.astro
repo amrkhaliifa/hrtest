@@ -1,0 +1,19 @@
+---
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const c = t(Astro.props.lang).services;
+---
+<section id="services" class="section">
+  <div class="container">
+    <div class="section__head"><h2>{c.title}</h2><p>{c.subtitle}</p></div>
+    <div class="grid services-grid">
+      {c.items.map((item) => (
+        <article class="card"><h3>{item.title}</h3><p>{item.text}</p></article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+</style>

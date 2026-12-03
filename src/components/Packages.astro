@@ -1,0 +1,41 @@
+---
+import { t, type Lang } from '../i18n';
+import { packages } from '../i18n/packages';
+interface Props { lang: Lang }
+const c = t(Astro.props.lang).packages;
+const fmt = new Intl.NumberFormat('en-US');
+---
+<section id="packages" class="section">
+  <div class="container">
+    <div class="section__head"><h2>{c.title}</h2><p>{c.subtitle}</p></div>
+    <div class="grid packages-grid">
+      {packages.map((p) => {
+        const item = c.items[p.id];
+        return (
+          <article class:list={['card', 'pkg', { 'pkg--featured': p.featured }]}>
+            {p.featured && <span class="pkg__badge">{c.badge}</span>}
+            <h3>{item.name}</h3>
+            <p>{item.desc}</p>
+            <div class="pkg__price">
+              {p.price === null ? c.custom : <>{fmt.format(p.price)} <small>{c.perMonth}</small></>}
+            </div>
+            <ul>{item.features.map((f) => <li>{f}</li>)}</ul>
+            <a class="btn btn-ghost" href="#contact" data-package={p.id}>{c.cta}</a>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .packages-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .pkg { position: relative; display: flex; flex-direction: column; gap: 0.75rem; }
+  .pkg--featured { border-color: var(--color-primary); box-shadow: 0 8px 30px rgba(20, 80, 127, 0.15); }
+  .pkg__badge { position: absolute; top: -0.75rem; inset-inline-start: 1.5rem; background: var(--color-accent);
+    color: var(--color-ink); font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.8rem; border-radius: 999px; }
+  .pkg__price { font-size: 2rem; font-weight: 800; color: var(--color-primary); }
+  .pkg__price small { font-size: 0.85rem; font-weight: 500; color: var(--color-muted); }
+  ul { margin: 0; padding-inline-start: 1.1rem; color: var(--color-muted); flex: 1; }
+  .btn { justify-content: center; }
+</style>

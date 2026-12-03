@@ -2,6 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import Hero from './Hero.astro';
+import Services from './Services.astro';
+import Packages from './Packages.astro';
+import About from './About.astro';
+import Contact from './Contact.astro';
 import { t, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -12,5 +16,9 @@ const c = t(lang);
   <Nav lang={lang} />
   <main>
     <Hero lang={lang} />
+    <Services lang={lang} />
+    <Packages lang={lang} />
+    <About lang={lang} />
+    <Contact lang={lang} />
   </main>
 </Layout>
